@@ -1,4 +1,4 @@
-# 🗄️ SQL College Labs
+# 🗄️ SQL College Controls
 
 [![SQL](https://img.shields.io/badge/SQL-PostgreSQL%20%7C%20MySQL-316192?logo=postgresql)]()
 
