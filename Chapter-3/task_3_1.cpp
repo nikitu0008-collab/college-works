@@ -32,7 +32,7 @@ auto main() -> int{
 
     std::vector<Car> car;
 
-    for(int i = 0 ; i < col_car ; i++){        
+    for(unsigned int i = 0 ; i < col_car ; i++){        
         unsigned int year_, mileage_, power_;
         std::string mark_, country_of_origin_;
 
@@ -46,14 +46,14 @@ auto main() -> int{
         car.push_back(Car(year_, mileage_, power_, mark_, country_of_origin_));
     }
     //*I'm using bubble sort. sort in ascending order
-    for (int i = 0; i < car.size() - 1; i++) {
-        for (int j = 0; j < car.size() - i - 1; j++) {
+    for (size_t i = 0; i + 1 < car.size(); i++) {
+        for (size_t j = 0; j + i + 1 < car.size(); j++) {
             if (car.at(j).year_ > car.at(j + 1).year_) {
                 std::swap(car.at(j), car.at(j + 1));
             }
         }
     }
-    for(int i = 0 ; i < car.size() ; i++){
+    for(size_t i = 0 ; i < car.size() ; i++){
         car.at(i).print_information();
     }
     return EXIT_SUCCESS;

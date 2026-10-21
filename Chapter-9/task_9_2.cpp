@@ -9,7 +9,7 @@ class MyArray{
     //Constructor int number
     explicit MyArray(int number) : size_(number), arr_(new int[size_]){
         std::println("===FILLING ARR===");
-        for(size_t i = 0 ; i < size_ ; i++){ arr_[i] = 0; }
+        for(size_t i = 0 ; i < static_cast<size_t>(size_) ; i++){ arr_[i] = 0; }
     }
     auto operator[]() -> MyArray&{
         return *this;
@@ -19,7 +19,7 @@ class MyArray{
     auto operator++(int) -> MyArray&{
         const int new_size_ = size_ + 1;
         int* new_arr_ = new int[new_size_];
-        for(size_t i = 0 ; i < size_ ; i++){
+        for(size_t i = 0 ; i < static_cast<size_t>(size_) ; i++){
             new_arr_[i] = arr_[i];
         }
         delete[] arr_;
@@ -32,7 +32,7 @@ class MyArray{
     auto operator--(int) -> MyArray&{
         const int new_size_ = size_ - 1;
         int* new_arr_ = new int[new_size_];
-        for(size_t i = 0 ; i < size_ ; i++){
+        for(size_t i = 0 ; i < static_cast<size_t>(size_) ; i++){
             new_arr_[i] = arr_[i];
         }
         delete[] arr_;
@@ -44,7 +44,7 @@ class MyArray{
     //Unary, (Unary == -)
     auto operator-() const -> MyArray {
         MyArray result(size_);
-        for (size_t i = 0; i < size_; i++) {
+        for (size_t i = 0; i < static_cast<size_t>(size_); i++) {
             result.arr_[i] = -arr_[i];
         }
         return result;

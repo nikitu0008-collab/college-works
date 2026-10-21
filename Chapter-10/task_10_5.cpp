@@ -5,21 +5,24 @@
 #include <string>
 #include <vector>
 
-//Abstract class 
+//Abstract class
 class Vehicle {
 public:
-    Vehicle(std::string brand, uint16_t mileage)
+    Vehicle(std::string brand, uint32_t mileage)
         : brand_(brand), mileage_(mileage) {}
     virtual auto printInfo() const noexcept -> void{}
+    //Виртуальный деструктор: без него удаление через Vehicle* не вызовет
+    //деструктор наследника
+    virtual ~Vehicle() = default;
 protected:
     std::string brand_;
-    uint16_t mileage_;
+    uint32_t mileage_;
 };
 
 class Car : public Vehicle {
 public:
-    Car(std::string brand, uint16_t mileage, bool active)
-        : is_active_(active), Vehicle(brand, mileage) {}
+    Car(std::string brand, uint32_t mileage, bool active)
+    : Vehicle(brand, mileage), is_active_(active) {}
     virtual auto printInfo() const noexcept -> void{
         std::println(
                 "Mark: {}\n"
@@ -34,19 +37,19 @@ private:
 
 class Bus : public Vehicle {
 public:
-    Bus(const std::string b, uint16_t m, uint16_t cap)
+    Bus(const std::string b, uint32_t m, uint32_t cap)
         : Vehicle(b, m), capacity_(cap) {}
 
     virtual auto printInfo() const noexcept -> void{
         std::println(
                 "Mark: {}\n"
                 "Mileage: {}\n"
-                "capacity: {} persons\n", 
+                "capacity: {} persons\n",
                 brand_, mileage_, capacity_
                 );
     }
 private:
-    uint16_t capacity_;
+    uint32_t capacity_;
 };
 
 auto main() -> int {

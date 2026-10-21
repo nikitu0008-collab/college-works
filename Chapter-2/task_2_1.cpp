@@ -10,7 +10,6 @@ auto dataPerson(Person& person) -> void {
 auto main() -> int {
 	Person person;
 	std::string name, familiya, zodiac;
-	int day = 0, month = 0, year = 0;
     std::cout << "writing name, fam, data create: " << std::endl;
 	dataPerson(person);
 

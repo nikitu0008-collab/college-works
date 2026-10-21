@@ -29,8 +29,8 @@ class Vehicle{
 
 class Car : public Vehicle{
     public:
-        Car(std::string mark, uint16_t mileage, bool active)
-            : active_(active), Vehicle(mark, mileage){}
+    Car(std::string mark, uint16_t mileage, bool active)
+    : Vehicle(mark, mileage), active_(active){}
         auto constexpr printInfo() const noexcept -> void{
             std::println(
                     "Mark: {}\n"
@@ -45,8 +45,8 @@ class Car : public Vehicle{
 };
 class Bus : public Vehicle{
     public:
-        Bus(std::string mark, uint16_t mileage, uint16_t capacity)
-            : capacity_(capacity), Vehicle(mark, mileage){}
+    Bus(std::string mark, uint16_t mileage, uint16_t capacity)
+    : Vehicle(mark, mileage), capacity_(capacity){}
         auto constexpr printInfo() const noexcept -> void{
             std::println(
                     "Mark: {}\n"

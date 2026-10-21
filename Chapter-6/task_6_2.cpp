@@ -8,7 +8,7 @@
 #include <stdexcept>
 class Company{
     public:
-    Company(std::string answer_state, std::string name,unsigned int income,unsigned int expenses) : answer_state_(answer_state), name_(name), income_(income), expenses_(expenses) {}
+    Company(std::string answer_state, std::string name,long long income,long long expenses) : answer_state_(answer_state), name_(name), income_(income), expenses_(expenses) {}
     Company() : answer_state_("unknown-state"), name_{"unknown-name"}, income_(0), expenses_(0) {}
 
     [[nodiscard]] auto getName() const -> std::string {
@@ -60,8 +60,8 @@ class Company{
         return income_ + expenses_;
     }
     auto setName(std::string name) -> Company& { name_ = name; return *this;}
-    auto setIncome(unsigned int income) -> Company& { income_ = income; return *this;}
-    auto setExpenses(unsigned int expenses) -> Company& { expenses_ = expenses; return *this;}
+    auto setIncome(long long income) -> Company& { income_ = income; return *this;}
+    auto setExpenses(long long expenses) -> Company& { expenses_ = expenses; return *this;}
 
     auto redactorCompany() -> void {
         std::print("Enter new name: ");
@@ -78,12 +78,12 @@ class Company{
 
     private:
         std::string answer_state_, name_;
-        unsigned int income_, expenses_;
+        long long income_, expenses_;
 };
 auto main() -> int {
     uint16_t answer = 0, index = 0;
     std::string answer_state, name; 
-    unsigned int income = 0, expenses = 0;
+    long long income = 0, expenses = 0;
     std::vector<Company> company = {
         Company("private", "A", 499999, 1000555),
         Company("state", "B", 1000, 1000000),

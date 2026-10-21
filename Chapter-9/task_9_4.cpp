@@ -44,8 +44,8 @@ auto operator>>(std::istream& in, Squad& obj) -> std::istream&{
 auto operator+(Squad& left, Squad& right) -> Squad{
     Squad result(
             left.archers_ + right.archers_,
-            left.horseman_ + right.horseman_,
-            left.spearman_ + right.spearman_
+            left.spearman_ + right.spearman_,
+            left.horseman_ + right.horseman_
             );
 
     //This is zero
@@ -55,19 +55,15 @@ auto operator+(Squad& left, Squad& right) -> Squad{
 }
 
 auto operator<(const Squad& left, const Squad& right) -> bool {
-    if(left < right){
-        return true;
-    } else {
-        return false;
-    }
+    const auto left_total = left.archers_ + left.spearman_ + left.horseman_;
+    const auto right_total = right.archers_ + right.spearman_ + right.horseman_;
+    return left_total < right_total;
 }
 
 auto operator>(const Squad& left, const Squad& right) -> bool {
-    if(left > right){
-        return true;
-    } else {
-        return false;
-    }
+    const auto left_total = left.archers_ + left.spearman_ + left.horseman_;
+    const auto right_total = right.archers_ + right.spearman_ + right.horseman_;
+    return left_total > right_total;
 }
 
 auto operator==(const Squad& left, const Squad& right) -> bool{

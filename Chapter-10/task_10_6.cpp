@@ -35,7 +35,7 @@ public:
     Dice(float mass, uint16_t x, uint16_t y, uint16_t z, float jumping)
         : Body(mass, jumping, x, y, z), num_(1 + rand() % 6) {}
 
-    auto dropIt(uint16_t force) -> uint16_t{
+    auto dropIt([[maybe_unused]] uint16_t force) -> uint16_t{
         num_ = 1 + (rand() % 6);
         x_ = rand() % 100;
         y_ = 0;
@@ -122,7 +122,7 @@ auto main() -> int {
             case 5: {
                 std::print("Enter index: ");
                 std::cin >> idx;
-                if (idx < bodies.size()) {
+                if (static_cast<size_t>(idx) < bodies.size()) {
                     bodies.at(idx)->printInfo();
                 } else {
                     std::cerr << "Invalid index. Or empty\n";
@@ -133,7 +133,7 @@ auto main() -> int {
                 uint16_t force = 0;
                 std::print("Enter index and force: ");
                 std::cin >> idx >> force;
-                if (idx < bodies.size()) {
+                if (static_cast<size_t>(idx) < bodies.size()) {
                     result = bodies.at(idx)->dropIt(force);
                     std::println("Result: {}", result);
                 } else {

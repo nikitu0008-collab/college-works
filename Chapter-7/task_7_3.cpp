@@ -17,7 +17,7 @@ class DynamicClass{
                 arr_ = new int16_t[*src.size_];
                 size_ = new int16_t[*src.size_];
             
-                for(size_t i = 0 ; i < *size_ ; i++){
+                for(size_t i = 0 ; i < static_cast<size_t>(*size_) ; i++){
                     arr_[i] = src.arr_[i];
                 }
             }

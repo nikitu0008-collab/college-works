@@ -2,13 +2,16 @@
 class Old {
     public:
     virtual constexpr auto print() const noexcept -> void { std::println("Old"); }
+    //Виртуальный деструктор: без него delete по указателю на базовый класс
+    //не вызывает деструктор наследника — undefined behavior
+    virtual ~Old() = default;
     private:
 };
 
 class Nouveau : public Old {
 public:
-    constexpr auto print() const noexcept -> void { 
-        std::println("Nouveau"); 
+    constexpr auto print() const noexcept -> void {
+        std::println("Nouveau");
     }
 };
 
@@ -20,14 +23,14 @@ auto main() -> int {
     nouveauObj.print();
 
     const Old* arrOld = new Old();
-    
-    oldObj.print();
+
+    arrOld->print();
     delete arrOld;
 
     Old* arrNouveau = new Nouveau();
-    
-    oldObj.print(); 
-    
+
+    arrNouveau->print();
+
     delete arrNouveau;
 
     return 0;

@@ -9,8 +9,8 @@
 class Student{
     public:
         //clangd recomended adding std::move(name) ...
-        Student(std::string name, std::string gender, uint16_t age, std::string class_room) 
-            : id_(amount_of_students_++), name_(name), gender_(gender), age_(age), class_room_(class_room){}
+    Student(std::string name, std::string gender, uint16_t age, std::string class_room)
+    : id_(amount_of_students_++), age_(age), name_(name), class_room_(class_room), gender_(gender){}
         
         [[nodiscard]] auto getId() const -> uint16_t { return id_; }
         [[nodiscard]] auto getAge() const -> uint16_t { return age_; }
@@ -47,7 +47,7 @@ uint16_t Student::amount_of_students_ = 0;
 auto main()->int{
     char answer = 0;
     std::string class_room, gender, name;
-    uint16_t id = 0, age = 0, amount = 0, index = 0, field_sort = 0;
+    uint16_t age = 0, index = 0, field_sort = 0;
     std::vector<Student> student{
         Student("3","3",3,"3"),
         Student("1","1",1,"1"),
@@ -86,7 +86,7 @@ auto main()->int{
             if(student.empty()){std::println("===EMPTY VECTOR==="); continue;}
             std::print("Enter index delete students: ");
             std::cin >> index;
-            if(index >= student.size()){
+            if(static_cast<size_t>(index) >= student.size()){
                 std::cerr << "Index > size vector" << std::endl;
                 continue;
             }
@@ -96,7 +96,7 @@ auto main()->int{
             if(student.empty()){std::println("===VECTOR EMPTY==="); continue;}
             std::print("Enter index redactor: ");
             std::cin >> index;
-            if(index >= student.size()){
+            if(static_cast<size_t>(index) >= student.size()){
                 std::cerr << "Index >= size vector" << std::endl;
                  continue;
             }

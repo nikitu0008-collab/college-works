@@ -39,7 +39,7 @@ auto main() -> int{
     std::cin >> col_students;
     std::vector<Student> students(col_students);
     while(answer != 2){
-        for(int i = 0 ; i < students.size() ; i++){
+        for(size_t i = 0 ; i < students.size() ; i++){
             students[i].printInformation();
         }
         std::println("1. Redactor Student's\n2. Exit\n_>");

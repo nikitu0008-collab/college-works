@@ -25,7 +25,7 @@ class MyArray{
     auto operator++(int) -> MyArray&{
         const int new_size_ = size_ + 1;
         int* new_arr_ = new int[new_size_];
-        for(size_t i = 0 ; std::cmp_less(i , size_) ; i++){
+        for(size_t i = 0 ; std::cmp_less(i , static_cast<size_t>(size_)) ; i++){
             new_arr_[i] = arr_[i];
         }
         new_arr_[size_] = 0;
@@ -43,7 +43,7 @@ class MyArray{
         MyArray old = *this;
         const int new_size_ = size_ - 1;
         int* new_arr_ = new int[new_size_];
-        for(size_t i = 0 ; std::cmp_less(i , new_size_) ; i++){
+        for(size_t i = 0 ; std::cmp_less(i , static_cast<size_t>(new_size_)) ; i++){
             new_arr_[i] = arr_[i];
         }
         delete[] arr_;
@@ -55,7 +55,7 @@ class MyArray{
     //Unary, (Unary == -)
     auto operator-() const -> MyArray{
         MyArray result(size_);
-        for(size_t i = 0 ; std::cmp_less(i , size_) ; i++){
+        for(size_t i = 0 ; std::cmp_less(i , static_cast<size_t>(size_)) ; i++){
             result.arr_[i] = -arr_[i];
         }
         return result;
@@ -80,14 +80,14 @@ auto operator<<(
         const MyArray& obj
         ) -> std::ostream&
 {
-    for(size_t i = 0 ; std::cmp_less(i , obj.size_) ; i++){
+    for(size_t i = 0 ; std::cmp_less(i , static_cast<size_t>(obj.size_)) ; i++){
         out << obj.arr_[i];
-        if(i + 1 < obj.size_) { out << ' ';}
+        if(i + 1 < static_cast<size_t>(obj.size_)) { out << ' ';}
     }
     return out;
 }
 auto operator>>(std::istream& in, MyArray& obj) -> std::istream&{
-    for(size_t i = 0 ; std::cmp_less(i , obj.size_) ; i++){
+    for(size_t i = 0 ; std::cmp_less(i , static_cast<size_t>(obj.size_)) ; i++){
         in >> obj.arr_[i]; // added *obj
     }
     return in;
@@ -95,7 +95,7 @@ auto operator>>(std::istream& in, MyArray& obj) -> std::istream&{
 
 auto operator+(MyArray& left, MyArray& right) -> MyArray{
     MyArray result(left.size_ + right.size_);
-    for(size_t i = 0 ; std::cmp_less(i , left.size_) ; i++){
+    for(size_t i = 0 ; std::cmp_less(i , static_cast<size_t>(left.size_)) ; i++){
         result.arr_[i] = left.arr_[i];
         result.arr_[left.size_ + i] = right.arr_[i];
     }

@@ -26,7 +26,7 @@ public:
 	~Player(){};
 	auto grabDice(std::vector<std::unique_ptr<Dice>> &table) -> void
 	{
-		if (inventory_size_ <= dices_.size())
+		if (dices_.size() >= static_cast<size_t>(inventory_size_))
 		{
 			std::println("Нет места");
 			return;
@@ -39,18 +39,28 @@ public:
 		dices_.push_back(std::move(table.back()));
 		table.pop_back();
 	}
-	auto dropDice() -> int 
+	auto dropDice() -> int
 	{
+		if (dices_.empty())
+		{
+			std::println("Инвентарь пуст");
+			return 0;
+		}
 		return dices_.at(rand() % dices_.size())->drop();
 	}
 	auto placeDice(std::vector<std::unique_ptr<Dice>> &table) -> void
 	{
+		if (dices_.empty())
+		{
+			std::println("Инвентарь пуст");
+			return;
+		}
 		table.push_back(std::move(dices_.back()));
 		dices_.pop_back();
 	}
 	auto printInfo() -> void
 	{
-		std::println("player: {}, inventory: {} \\ inventory size: {}", this, dices_.size(), inventory_size_);
+		std::println("player: NikiZip, inventory: {} \\ inventory size: {}", dices_.size(), inventory_size_);
 		for (size_t i = 0; i < dices_.size(); i++){
 			std::cout << i << " " << &dices_.at(i) << " " << dices_.at(i)->drop() << std::endl;
 		}
@@ -62,7 +72,7 @@ private:
 
 static auto printTable(std::vector<std::unique_ptr<Dice>> &table) -> void
 {
-	std::println("{}", &table);
+	std::println("table size: {}", table.size());
 }
 
 auto main() -> int
