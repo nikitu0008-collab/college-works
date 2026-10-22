@@ -103,6 +103,34 @@ mysql -u root -p college_db < control_5.sql
 - Подзапросы: в `WHERE`, в списке выбора, вложенные скалярные.
 - Изменение данных: `UPDATE` с арифметикой по колонкам.
 
+## Домашние работы T-SQL (папка `tsql-homework/`)
+
+Отдельные домашние работы по тому же курсу, но на **T-SQL (Microsoft SQL Server)** —
+в виде проектов SSDT (`.sqlproj`) и отдельных `.sql`-скриптов.
+
+### `tsql-homework/Home2/` — схема «курсы»
+
+`SQLHome.sql` — учебная схема `users` / `roles` / `courses` / `teachers` /
+`user_courses` / `user_roles`. Рядом лежат задания и диаграмма (`INFO.txt`,
+`ДомашняяРаботаДиограммаSQL.drawio`).
+
+### `tsql-homework/Database1Home/` — база «стоматология»
+
+Проект `Database1Home.sqlproj` (SSDT, `Sql170DatabaseSchemaProvider`). Скрипты:
+
+| Файл | Что внутри |
+|:---|:---|
+| `SQLQuery1.sql` | создание БД `Database1Home` и таблиц |
+| `Dentistry.sql` | схема стоматологической клиники |
+| `InsertData.sql` | процедура `InsertData` с тестовыми данными |
+| `a.sql` | очистка таблиц (`DELETE`), сброс `IDENTITY`, запуск `InsertData` |
+| `Triger.sql` | триггер `trg_UpdateDentistExperience`: пересчёт стажа врача по `Appointments` |
+| `ColPatients.sql` / `DoctorPatients.sql` | выборки по пациентам врача |
+
+> Проект собирается в Visual Studio с установленным SQL Server Data Tools (SSDT).
+> Локального SQL Server для проверки в репозитории не требуется — скрипты
+> проверены статическим разбором T-SQL.
+
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE). Работы выполнены самостоятельно в рамках учебной
