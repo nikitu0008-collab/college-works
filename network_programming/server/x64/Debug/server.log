@@ -1,0 +1,3 @@
+﻿  server.cpp
+C:\Users\106010477\Desktop\network_programming\server\server.cpp(85,64): warning C4267: аргумент: преобразование из "size_t" в "int"; возможна потеря данных
+  server.vcxproj -> C:\Users\106010477\Desktop\network_programming\x64\Debug\server.exe
