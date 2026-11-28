@@ -4,9 +4,11 @@
 #include <cstdint>
 #include <cstdlib>
 
+#include <minwindef.h> // MAKEWORD
 #include <WinSock2.h>
 #include <WS2tcpip.h>
 #include <Windows.h>
+#include <winbase.h> // SecureZeroMemory
 
 #pragma comment(lib, "Ws2_32.lib")
 
@@ -20,14 +22,14 @@ auto startServer() -> void {
         return;
     }
 
-    std::cout << "Completed\n";
+    std::cout << "Completed" << '\n';
 
-    SOCKET server_socket = socket(AF_INET, SOCK_STREAM, 0);
+    const SOCKET server_socket = socket(AF_INET, SOCK_STREAM, 0);
 
-    if (server_socket == INVALID_SOCKET) {
-        std::cout << "Error: " << WSAGetLastError() << '\n';
-        WSACleanup();
-        return;
+    if (INVALID_SOCKET == server_socket) {
+      std::cout << "Error: " << WSAGetLastError() << '\n';
+      WSACleanup();
+      return;
     }
 
     sockaddr_in server_info{};
@@ -70,9 +72,9 @@ auto startServer() -> void {
             &client_info_size
         );
 
-        if (connected_client_socket == INVALID_SOCKET) {
-            std::cout << "Accept error: " << WSAGetLastError() << '\n';
-            continue;
+        if (INVALID_SOCKET == connected_client_socket) {
+          std::cout << "Accept error: " << WSAGetLastError() << '\n';
+          continue;
         }
 
         std::cout << "Client connected!" << '\n';
@@ -141,10 +143,10 @@ auto startClient() -> void {
     while (connect(client_socket, (SOCKADDR*)&server_info, sizeof(addrinfo)) == SOCKET_ERROR) {
         client_socket = socket(AF_INET, SOCK_STREAM, 0);
 
-        if (client_socket == INVALID_SOCKET) {
-            std::cout << "Socket error: " << WSAGetLastError() << '\n';
-            WSACleanup();
-            return;
+        if (INVALID_SOCKET == client_socket) {
+          std::cout << "Socket error: " << WSAGetLastError() << '\n';
+          WSACleanup();
+          return;
         }
 
         if (connect(client_socket, (sockaddr*)&server_info, sizeof(server_info)) == 0) {
@@ -160,7 +162,7 @@ auto startClient() -> void {
     std::string message;
 
     std::cout << "Enter message: ";
-    std::getline(std::cin >> std::ws, message);
+    std::getline(std::cin, message);
 
     if (message.size() > 1024) {
         message.resize(1024);
@@ -174,7 +176,7 @@ auto startClient() -> void {
         return;
     }
     else {
-        std::cout << "Completed" << '\n';
+        std::cout << "Completed..." << '\n';
     }
 
     closesocket(client_socket);
