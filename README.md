@@ -10,6 +10,7 @@
 | `HTML-CSS-JS-College` | Веб-разработка и алгоритмы(HTML/CSS/JS) |
 | `College-System-Programming` | Системное программирование |
 | `SQL-Control-colleges` | Базы данных / SQL |
+| `Databases-Design-and-Dumps` | Проектирование БД: модели, дампы и скрипты (MySQL, MSSQL, Oracle) |
 | `College-CPP-Basics` | Основы C++ |
 | `College-CPP-OOP` | ООП на C++ |
 
