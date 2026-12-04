@@ -13,6 +13,7 @@
 | `Databases-Design-and-Dumps` | Проектирование БД: модели, дампы и скрипты (MySQL, MSSQL, Oracle) |
 | `College-CPP-Basics` | Основы C++ |
 | `College-CPP-OOP` | ООП на C++ |
+| `CSharp-College` | Основы и ООП на C# |
 
 ## Структура
 
