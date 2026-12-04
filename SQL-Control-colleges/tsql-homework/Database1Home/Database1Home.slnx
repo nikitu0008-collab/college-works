@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Элементы решения/" />
+  <Project Path="Database1Home/Database1Home.sqlproj" Id="c423f2ff-b153-4b04-9ce7-2104bd99f5b8">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

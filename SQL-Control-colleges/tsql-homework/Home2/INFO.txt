@@ -1,0 +1,9 @@
+В группе студенты информация как дальше доделать
+
+CREATE DATABASE name
+USE name
+GO
+CREATE TABE()
+GO
+
+И тд важная часть

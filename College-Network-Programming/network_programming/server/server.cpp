@@ -1,0 +1,101 @@
+﻿#include <iostream>
+#include <string>
+#include <cstdlib>
+#include <cstdint>
+
+#include <WinSock2.h>
+#include <WS2tcpip.h>
+
+#pragma comment(lib, "Ws2_32.lib") // System .dll from working socket
+
+auto main() -> int {
+	// std::cout << "Hello, World!" << '\n';
+	WSADATA ws_data;
+	// system("pause");
+	std::cout << "Initialization socket...\t\t";
+	if (!WSAStartup(MAKEWORD(2, 2), &ws_data)) {
+		std::cout << "Completed" << '\n';
+	}
+	else {
+		std::cout << "Error\t" << WSAGetLastError() << '\n';
+		system("pause");
+		return EXIT_FAILURE;
+	}
+
+	SOCKET server_socket = socket(AF_INET, SOCK_STREAM, 0);
+	if (server_socket == INVALID_SOCKET) {
+		std::cout << "Error: " << WSAGetLastError() << '\n';
+		WSACleanup();
+		return EXIT_FAILURE;
+	}
+	else {
+		std::cout << "Completed" << '\n';
+	}
+
+	sockaddr_in server_socket_info;
+	SecureZeroMemory(&server_socket_info, sizeof(server_socket_info));
+	server_socket_info.sin_family = AF_INET;
+	server_socket_info.sin_port = htons(47);
+	if (inet_pton(AF_INET, "127.0.0.1", &server_socket_info.sin_addr) <= 0) {
+		std::cout << "address translation error via inet_pton()" << '\n';
+		closesocket(server_socket);
+		WSACleanup();
+		system("pause");
+		return EXIT_FAILURE;
+	}
+
+	std::cout << "socket binding based on client information" << '\n';
+	if (bind(server_socket, (sockaddr*)&server_socket_info, sizeof(server_socket_info)) != 0) {
+		std::cout << "Error\t" << WSAGetLastError() << '\n';
+		closesocket(server_socket);
+		WSACleanup();
+		system("pause");
+		return EXIT_FAILURE;
+	}
+
+	if (listen(server_socket, SOMAXCONN) == SOCKET_ERROR) {
+		std::cout << "Error listen: " << WSAGetLastError() << '\n';
+		closesocket(server_socket);
+		WSACleanup();
+		system("pause");
+		return EXIT_FAILURE;
+	}
+
+	sockaddr_in client_socket_info;
+	ZeroMemory(&client_socket_info, sizeof(client_socket_info));
+	int size_of_client_socket_info = sizeof(client_socket_info);
+	SOCKET connected_client_socket = accept(server_socket, (sockaddr*)&client_socket_info, &size_of_client_socket_info);
+	if (connected_client_socket == INVALID_SOCKET) {
+		std::cout << "Error connection client" << '\n';
+		closesocket(server_socket);
+		WSACleanup();
+		return EXIT_FAILURE;
+	}
+	else {
+		std::cout << "Completed" << '\n';
+	}
+	system("pause");
+
+	std::cout << "waiting message from client" << '\n';
+
+	std::string message;
+	uint16_t buffer_size = 1024;
+	message.resize(buffer_size);
+
+	if (recv(connected_client_socket, message.data(), message.size(), 0) == SOCKET_ERROR) {
+		std::cout << "Error: " << WSAGetLastError() << '\n';
+		closesocket(connected_client_socket);
+		closesocket(server_socket);
+		WSACleanup();
+		system("pause");
+		return EXIT_FAILURE;
+	}
+	else {
+		std::cout << "get message: " << message << '\n';
+		system("pause");
+	}
+	closesocket(connected_client_socket);
+	closesocket(server_socket);
+	WSACleanup();
+	return EXIT_SUCCESS;
+}
