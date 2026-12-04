@@ -13,7 +13,7 @@ class SimpleFileManager
             Console.Clear();
             DisplayMenu();
 
-            string input = Console.ReadLine();
+            string? input = Console.ReadLine();
             if (string.IsNullOrEmpty(input))
             {
                 continue;
@@ -108,7 +108,7 @@ class SimpleFileManager
         Console.Clear();
         Console.WriteLine($"Текущий путь: {currentPath}");
         Console.Write("Введите имя папки для перехода: ");
-        string folderName = Console.ReadLine();
+        string? folderName = Console.ReadLine();
         
         if (string.IsNullOrEmpty(folderName))
         {
@@ -158,7 +158,7 @@ class SimpleFileManager
         Console.Clear();
         Console.WriteLine($"Текущий путь: {currentPath}");
         Console.Write("Введите имя файла для просмотра: ");
-        string fileName = Console.ReadLine();
+        string? fileName = Console.ReadLine();
 
         if (string.IsNullOrEmpty(fileName))
         {
@@ -202,7 +202,7 @@ class SimpleFileManager
     {
         try
         {
-            DirectoryInfo parentDir = Directory.GetParent(currentPath);
+            DirectoryInfo? parentDir = Directory.GetParent(currentPath);
             if (parentDir != null)
             {
                 currentPath = parentDir.FullName;

@@ -1,21 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-
-using NUnit.Framework;
+﻿using NUnit.Framework;
 
 namespace WBTesting06_03_26
 {
-    internal class Program
-    {
-        static void Main(string[] args)
-        {
-        }
-    }
-
     class Helper
     {
         public string GetAirQuality(int aqi)
@@ -76,5 +62,4 @@ namespace WBTesting06_03_26
             Assert.That(result, Is.EqualTo("Опасно для жизни"));
         }
     }
-    
 }

@@ -22,7 +22,7 @@ namespace SmartHome.Tests
             string result = _helper.GetTimeOfDay(hour);
 
             // Assert
-            Assert.AreEqual("Ошибка: неверный час", result);
+            Assert.That(result, Is.EqualTo("Ошибка: неверный час"));
         }
 
         [Test]
@@ -35,79 +35,79 @@ namespace SmartHome.Tests
             string result = _helper.GetTimeOfDay(hour);
 
             // Assert
-            Assert.AreEqual("Ошибка: неверный час", result);
+            Assert.That(result, Is.EqualTo("Ошибка: неверный час"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour0_ReturnsNight()
         {
-            Assert.AreEqual("Ночь: выключите свет", _helper.GetTimeOfDay(0));
+            Assert.That(_helper.GetTimeOfDay(0), Is.EqualTo("Ночь: выключите свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour3_ReturnsNight()
         {
-            Assert.AreEqual("Ночь: выключите свет", _helper.GetTimeOfDay(3));
+            Assert.That(_helper.GetTimeOfDay(3), Is.EqualTo("Ночь: выключите свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour5_ReturnsNight()
         {
-            Assert.AreEqual("Ночь: выключите свет", _helper.GetTimeOfDay(5));
+            Assert.That(_helper.GetTimeOfDay(5), Is.EqualTo("Ночь: выключите свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour6_ReturnsMorning()
         {
-            Assert.AreEqual("Утро: включите мягкий свет", _helper.GetTimeOfDay(6));
+            Assert.That(_helper.GetTimeOfDay(6), Is.EqualTo("Утро: включите мягкий свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour9_ReturnsMorning()
         {
-            Assert.AreEqual("Утро: включите мягкий свет", _helper.GetTimeOfDay(9));
+            Assert.That(_helper.GetTimeOfDay(9), Is.EqualTo("Утро: включите мягкий свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour11_ReturnsMorning()
         {
-            Assert.AreEqual("Утро: включите мягкий свет", _helper.GetTimeOfDay(11));
+            Assert.That(_helper.GetTimeOfDay(11), Is.EqualTo("Утро: включите мягкий свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour12_ReturnsDay()
         {
-            Assert.AreEqual("День: включите яркий свет", _helper.GetTimeOfDay(12));
+            Assert.That(_helper.GetTimeOfDay(12), Is.EqualTo("День: включите яркий свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour15_ReturnsDay()
         {
-            Assert.AreEqual("День: включите яркий свет", _helper.GetTimeOfDay(15));
+            Assert.That(_helper.GetTimeOfDay(15), Is.EqualTo("День: включите яркий свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour17_ReturnsDay()
         {
-            Assert.AreEqual("День: включите яркий свет", _helper.GetTimeOfDay(17));
+            Assert.That(_helper.GetTimeOfDay(17), Is.EqualTo("День: включите яркий свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour18_ReturnsEvening()
         {
-            Assert.AreEqual("Вечер: включите теплый свет", _helper.GetTimeOfDay(18));
+            Assert.That(_helper.GetTimeOfDay(18), Is.EqualTo("Вечер: включите теплый свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour20_ReturnsEvening()
         {
-            Assert.AreEqual("Вечер: включите теплый свет", _helper.GetTimeOfDay(20));
+            Assert.That(_helper.GetTimeOfDay(20), Is.EqualTo("Вечер: включите теплый свет"));
         }
 
         [Test]
         public void GetTimeOfDay_Hour23_ReturnsEvening()
         {
-            Assert.AreEqual("Вечер: включите теплый свет", _helper.GetTimeOfDay(23));
+            Assert.That(_helper.GetTimeOfDay(23), Is.EqualTo("Вечер: включите теплый свет"));
         }
 
         [Test]
@@ -131,7 +131,7 @@ namespace SmartHome.Tests
             // act и assert
             foreach (var b in boundaries)
             {
-                Assert.AreEqual(b.expected, _helper.GetTimeOfDay(b.hour),
+                Assert.That(_helper.GetTimeOfDay(b.hour), Is.EqualTo(b.expected),
                     $"Ошибка для часа {b.hour}");
             }
         }

@@ -1,23 +1,28 @@
-﻿public struct Stats
+﻿using System;
+using System.Collections.Generic;
+
+public struct Stats
 {
     public int Health;
     public int Strength;
     public int Agility;
+
     public int IncreaseStrength(ref int value)
     {
         return Strength + value;
     }
 }
 
-public class item
+public class Item
 {
     public string Name;
     public int Power;
-    private bool IsEquipped = false;
+    private bool _isEquipped;
 
     public bool Equip()
     {
-        return IsEquipped = true;
+        _isEquipped = true;
+        return _isEquipped;
     }
 }
 
@@ -25,30 +30,30 @@ public class Character
 {
     public string Name;
     public Stats CharacterStats;
-    public List<item> Inventory;
+    public List<Item> Inventory = new List<Item>();
 
-    public void AddItem(item item)
+    public void AddItem(Item item)
     {
-        List<item> list = new List<item>();
+        Inventory.Add(item);
     }
 
     public void Train()
     {
-       CharacterStats.Strength += 5;
+        CharacterStats.Strength += 5;
     }
 
     void EquipFirstItem()
     {
-        Inventory[0].Equip();
+        if (Inventory.Count > 0)
+            Inventory[0].Equip();
     }
 }
 
 class Program
 {
-
-    static void ModifyItem(ref Character chat)
+    static void ModifyItem(ref Character character)
     {
-        chat.Inventory[0].Power += 5;
+        character.Inventory[0].Power += 5;
     }
 
     static void BoostStats(Character character)
@@ -62,12 +67,17 @@ class Program
         hero.CharacterStats.Health = 100;
         hero.CharacterStats.Strength = 10;
         hero.CharacterStats.Agility = 15;
-        item sword = new item() {Name = "sword", Power = 25};
-        item shield = new item() {Name = "shield", Power = 15};
+
+        Item sword = new Item() { Name = "sword", Power = 25 };
+        Item shield = new Item() { Name = "shield", Power = 15 };
+
         hero.AddItem(sword);
         hero.AddItem(shield);
+
         BoostStats(hero);
         ModifyItem(ref hero);
 
+        Console.WriteLine($"Сила героя: {hero.CharacterStats.Strength}");
+        Console.WriteLine($"{hero.Inventory[0].Name}: сила {hero.Inventory[0].Power}");
     }
 }

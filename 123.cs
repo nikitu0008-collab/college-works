@@ -1,93 +1,108 @@
+using System;
+using NUnit.Framework;
+
 namespace ProjectException;
 
-// public class Tests
-// {
-//     [SetUp]
-//     public void Setup()
-//     {
-//     }
-
-//     [Test]
-//     public void Test1()
-//     {
-//         Assert.Pass();
-//     }
-// }
-
-
-public class ExceptionProgram {
-    public int Divide(int a, int b) {
-        if (b == 0) {
+public class ExceptionProgram
+{
+    public int Divide(int a, int b)
+    {
+        if (b == 0)
+        {
             throw new DivideByZeroException("Нельзя делить на ноль!");
         }
 
-        return a/b;
+        return a / b;
     }
 
-    public void SayHello(string name) {
-        if (string.IsNullOrEmpty(name)) {
-            throw new ArgumentException("name", "Имя не может быть пустым!");
+    public void SayHello(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            throw new ArgumentNullException(nameof(name), "Имя не может быть пустым!");
         }
     }
 
-    public void checkAge(int age) {
-        if (age < 0 || age > 150) {
-            throw new ArgumentOutOfRangeException("age", "Возраст должен быть от 0 до 150!");
+    public void CheckAge(int age)
+    {
+        if (age < 0 || age > 150)
+        {
+            throw new ArgumentOutOfRangeException(nameof(age), "Возраст должен быть от 0 до 150!");
         }
 
-        Console.WriteLine($"Воазраст {age} подходит");
+        Console.WriteLine($"Возраст {age} подходит");
     }
 
-    public int GetItem(int[] items, int index) {
-        if (index < 0 || index >= items.Length) {
+    public int GetItem(int[] items, int index)
+    {
+        if (index < 0 || index >= items.Length)
+        {
             throw new IndexOutOfRangeException("Индекс вне границ массива");
         }
+
         return items[index];
     }
 
-    private bool _isReady = false;
+    private bool _isReady;
 
-    public void DoWork() {
-        if (!_isReady) {
+    public void DoWork()
+    {
+        if (!_isReady)
+        {
             throw new InvalidOperationException("Сначала вызовите метод Prepare()");
         }
     }
 
-    public void Prepare() {
+    public void Prepare()
+    {
         _isReady = true;
     }
 }
 
-public class ExceptionParamTest {
-    public ExceptionProgram _program;
+public class ExceptionParamTest
+{
+    private ExceptionProgram _program;
+
     [SetUp]
-    public void Setup() {
+    public void Setup()
+    {
         _program = new ExceptionProgram();
     }
-    // Тест1
+
     [Test]
-    public void Divide_WhenDivizorIsZero_ThrowsDivideByZeroException() {
+    public void Divide_WhenDivisorIsZero_ThrowsDivideByZeroException()
+    {
         Assert.Throws<DivideByZeroException>(() => _program.Divide(10, 0));
     }
+
     [Test]
-    public void SayHello_WhenNameIsNull_ThrowsArgumumentNullException() {
+    public void SayHello_WhenNameIsNull_ThrowsArgumentNullException()
+    {
         Assert.Throws<ArgumentNullException>(() => _program.SayHello(null));
     }
+
     [Test]
-    public void SayHello_WhenNameIsEmpty_ThrowsArgumentNullException() {
+    public void SayHello_WhenNameIsEmpty_ThrowsArgumentNullException()
+    {
         Assert.Throws<ArgumentNullException>(() => _program.SayHello(""));
     }
+
     [Test]
-    public void CheckAge_WhenAgeIsNegative_ThrowsArgumentOutOfRangeException() {
-        Assert.Throws<ArgumentOutOfRangeException>(()=> _program.checkAge(-1));
+    public void CheckAge_WhenAgeIsNegative_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => _program.CheckAge(-1));
     }
+
     [Test]
-    public void CheckAge_WhenAgeIsTooHigh_ThrowsArgumentOutOfRangeException() {
-        Assert.Throws<ArgumentOutOfRangeException>(()=> _program.checkAge(200));
+    public void CheckAge_WhenAgeIsTooHigh_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => _program.CheckAge(200));
     }
+
     [Test]
-    public void GetItem_WhenIndexOutOfRange_ThrowsIndexOutOfRangeException() {
-        int[] numbers = {1,2,3};
-        Assert.Throws<IndexOutOfRangeException>(()=> _program.GetItem(numbers, 5));
+    public void GetItem_WhenIndexOutOfRange_ThrowsIndexOutOfRangeException()
+    {
+        int[] numbers = { 1, 2, 3 };
+        Assert.Throws<IndexOutOfRangeException>(() => _program.GetItem(numbers, 5));
     }
 }

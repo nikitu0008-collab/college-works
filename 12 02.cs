@@ -1,7 +1,9 @@
-﻿string[] depertmants = { "Отдел_1", "Отдел_2", "Отдел_3", "Отдел_4", "Отдел_5", "Отдел_6" };
+﻿using System;
+
+string[] departments = { "Отдел_1", "Отдел_2", "Отдел_3", "Отдел_4", "Отдел_5", "Отдел_6" };
 string[] employees = { "login_1", "login_2", "login_3", "login_4", "login_5", "login_6", "login_7", "login_8", "login_9", "login_10" };
 
-string[][] org = new string[depertmants.Length][];
+string[][] org = new string[departments.Length][];
 org[0] = new string[] { employees[0], employees[1] };
 org[1] = new string[] { };
 org[2] = new string[] { employees[2] };
@@ -13,11 +15,11 @@ for(int i = 0; i < org.Length; i++)
 {
     if (org[i].Length == 0)
     {
-        Console.WriteLine($"{depertmants[i]}: —");
+        Console.WriteLine($"{departments[i]}: —");
     }
     else
     {
-        Console.Write($"{depertmants[i]}: ");
+        Console.Write($"{departments[i]}: ");
         for (int j = 0; j < org[i].Length; j++)
         {
             Console.Write(org[i][j]);
@@ -33,7 +35,7 @@ int maxEmployees = 0;
 for (int i = 0; i < org.Length; i++)
 {
     int count = org[i].Length;
-    Console.WriteLine($"{depertmants[i]}: {count}");
+    Console.WriteLine($"{departments[i]}: {count}");
     if (count > maxEmployees)
         maxEmployees = count;
 }
@@ -43,7 +45,7 @@ Console.Write("Отделы с максимальным числом сотру�
 for (int i = 0; i < org.Length; i++)
 {
     if (org[i].Length == maxEmployees)
-        Console.Write($"{depertmants[i]} ");
+        Console.Write($"{departments[i]} ");
 }
 Console.WriteLine();
 
@@ -53,7 +55,7 @@ for (int i = 0; i < org.Length; i++)
 {
     if (org[i].Length == 0)
     {
-        Console.Write($"{depertmants[i]} ");
+        Console.Write($"{departments[i]} ");
         hasEmpty = true;
     }
 }

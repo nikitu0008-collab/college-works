@@ -14,7 +14,7 @@ namespace TaskManagerSimple
     {
         public string Title { get; private set; }
         public string Description { get; private set; }
-        public DateTime Deadline { get; private set; }
+        public DateTime Deadline { get; protected set; }
         public TaskStatus Status { get; protected set; }
 
         public Task(string title, string description, DateTime deadline)

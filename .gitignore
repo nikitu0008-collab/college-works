@@ -1,0 +1,27 @@
+# Сборка и артефакты .NET
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+*.cache
+project.assets.json
+*.nuget.dgspec.json
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Результаты тестов и логи
+TestResults/
+*.trx
+*.coverage
+*.log
+
+# Прочее
+.DS_Store
+Thumbs.db
