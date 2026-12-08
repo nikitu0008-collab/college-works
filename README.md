@@ -14,6 +14,7 @@
 | `College-CPP-Basics` | Основы C++ |
 | `College-CPP-OOP` | ООП на C++ |
 | `CSharp-College` | Основы и ООП на C# |
+| `College-Algorithms-CPP/balanceString` | Решение алгоритмов на C++ |
 
 ## Структура
 
