@@ -1,5 +1,4 @@
-﻿
-#include <iostream>
+﻿#include <iostream>
 #include <string>
 #include <cstdint>
 #include <cstdlib>
@@ -7,7 +6,6 @@
 #include <WinSock2.h>
 #include <Windows.h>
 #include <WS2tcpip.h>
-#include <conio.h>
 
 #pragma comment(lib, "Ws2_32.lib")
 
@@ -59,7 +57,6 @@ auto startServer() -> void {
     network_info.ai_socktype = SOCK_STREAM;
 
     ADDRINFOW* host_network_interfaces = NULL;
-    ADDRINFOW* current_interface = host_network_interfaces;
 
     int address_result = GetAddrInfoW(
         current_machine_hostname.c_str(),
@@ -75,7 +72,7 @@ auto startServer() -> void {
         return;
     }
 
-    current_interface = host_network_interfaces;
+    ADDRINFOW* current_interface = host_network_interfaces;
 
     std::cout << "Available network interfaces:\n";
 
@@ -96,19 +93,17 @@ auto startServer() -> void {
                 interface_index++;
             }
             else {
-                std::wcout << L"WSAAddressToStringW error: "
-                    << WSAGetLastError() << '\n';
+                std::wcout << L"WSAAddressToStringW error: " << WSAGetLastError() << '\n';
             }
         }
 
         current_interface = current_interface->ai_next;
     }
 
-    std::wcout << L"Current machine hostname: "
-        << current_machine_hostname << '\n';
+    std::wcout << L"Current machine hostname: " << current_machine_hostname << '\n';
 
     if (interface_index == 0) {
-        std::cout << "No available IPv4 interfaces.\n";
+        std::cout << "No available IPv4 interfaces" << '\n';
     }
 
     std::wcout << L"\nWhich interface should be used? (-1 for localhost)\n >_: ";
@@ -119,7 +114,7 @@ auto startServer() -> void {
         std::cin.clear();
         std::cin.ignore(1024, '\n');
 
-        std::cout << "Invalid input.\n";
+        std::cout << "Invalid input" << '\n';
 
         FreeAddrInfoW(host_network_interfaces);
         closesocket(server_socket);
@@ -135,7 +130,7 @@ auto startServer() -> void {
     if (choice == -1) {
         server_info.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
 
-        std::cout << "Using localhost: 127.0.0.1\n";
+        std::cout << "Using localhost: 127.0.0.1" << '\n';
     }
     else if (choice >= 0) {
         current_interface = host_network_interfaces;
@@ -155,8 +150,7 @@ auto startServer() -> void {
                         current_machine_ip.data(),
                         &buffer_size
                     ) != 0) {
-                        std::cout << "WSAAddressToStringW error: "
-                            << WSAGetLastError() << '\n';
+                        std::cout << "WSAAddressToStringW error: " << WSAGetLastError() << '\n';
                         break;
                     }
 
@@ -171,7 +165,7 @@ auto startServer() -> void {
         }
 
         if (!interface_found) {
-            std::cout << "Invalid interface selection.\n";
+            std::cout << "Invalid interface selection." << '\n';
 
             FreeAddrInfoW(host_network_interfaces);
             closesocket(server_socket);
@@ -184,7 +178,7 @@ auto startServer() -> void {
             current_machine_ip.c_str(),
             &server_info.sin_addr
         ) != 1) {
-            std::cout << "InetPtonW error.\n";
+            std::cout << "InetPtonW error." << '\n';
 
             FreeAddrInfoW(host_network_interfaces);
             closesocket(server_socket);
@@ -195,7 +189,7 @@ auto startServer() -> void {
         std::wcout << L"Selected IP: " << current_machine_ip << '\n';
     }
     else {
-        std::cout << "Invalid interface selection.\n";
+        std::cout << "Invalid interface selection." << '\n';
 
         FreeAddrInfoW(host_network_interfaces);
         closesocket(server_socket);
@@ -225,9 +219,9 @@ auto startServer() -> void {
         return;
     }
 
-    u_long non_blocking = 1;
+    DWORD non_blocking_mode = 1;
 
-    if (ioctlsocket(server_socket, FIONBIO, &non_blocking) == SOCKET_ERROR) {
+    if (ioctlsocket(server_socket, FIONBIO, &non_blocking_mode) == SOCKET_ERROR) {
         std::cout << "Ioctlsocket error: " << WSAGetLastError() << '\n';
 
         closesocket(server_socket);
@@ -235,12 +229,11 @@ auto startServer() -> void {
         return;
     }
 
-    std::cout << "\nServer is waiting for client...\n";
-    std::cout << "Press any key to stop the server.\n";
+    std::cout << "\nServer is waiting for client..." << '\n';
 
-    while (!_kbhit()) {
+    while (true) {
         sockaddr_in client_info{};
-        int client_info_size = sizeof(client_info);
+        int client_info_size = static_cast<int>(sizeof(client_info));
 
         SOCKET connected_client_socket = accept(
             server_socket,
@@ -262,13 +255,12 @@ auto startServer() -> void {
 
         std::cout << "\nClient connected!\n";
 
-        // Возвращаем подключённый сокет в блокирующий режим.
-        u_long blocking = 0;
+        DWORD blocking_mode = 0;
 
         if (ioctlsocket(
             connected_client_socket,
             FIONBIO,
-            &blocking
+            &blocking_mode
         ) == SOCKET_ERROR) {
             std::cout << "Ioctlsocket error: "
                 << WSAGetLastError() << '\n';
@@ -277,22 +269,22 @@ auto startServer() -> void {
             continue;
         }
 
-        char buffer[1024]{};
+        std::string buffer(1024, '\n');
 
         int received_bytes = recv(
             connected_client_socket,
-            buffer,
-            sizeof(buffer),
+            &buffer[0],
+            static_cast<int>(buffer.size()),
             0
         );
 
         if (received_bytes > 0) {
-            std::string message(buffer, received_bytes);
+            buffer.resize(received_bytes);
 
-            std::cout << "Received message: " << message << '\n';
+            std::cout << "Received message: " << buffer << '\n';
         }
         else if (received_bytes == 0) {
-            std::cout << "Client disconnected\n";
+            std::cout << "Client disconnected" << '\n';
         }
         else {
             std::cout << "Receive error: " << WSAGetLastError() << '\n';
@@ -301,14 +293,10 @@ auto startServer() -> void {
         closesocket(connected_client_socket);
     }
 
-    if (_kbhit()) {
-        _getch();
-    }
-
     closesocket(server_socket);
     WSACleanup();
 
-    std::cout << "\nServer stopped\n";
+    std::cout << "\nServer stopped" << '\n';
 }
 
 auto startClient() -> void {
@@ -332,7 +320,7 @@ auto startClient() -> void {
         std::cin.clear();
         std::cin.ignore(1024, '\n');
 
-        std::cout << "Invalid port.\n";
+        std::cout << "Invalid port." << '\n';
 
         WSACleanup();
         return;
@@ -348,7 +336,7 @@ auto startClient() -> void {
         server_ip.c_str(),
         &server_info.sin_addr
     ) != 1) {
-        std::cout << "Invalid IP address\n";
+        std::cout << "Invalid IP address" << '\n';
         WSACleanup();
         return;
     }
@@ -369,13 +357,13 @@ auto startClient() -> void {
             (sockaddr*)&server_info,
             sizeof(server_info)
         ) == 0) {
-            std::cout << "Connected!\n";
+            std::cout << "Connected!" << '\n';
             break;
         }
 
         std::cout << "Connection error: "
             << WSAGetLastError()
-            << ". Retrying...\n";
+            << ". Retrying..." << '\n';
 
         closesocket(client_socket);
         Sleep(1000);
@@ -389,7 +377,7 @@ auto startClient() -> void {
     std::getline(std::cin, message);
 
     if (message.empty()) {
-        std::cout << "Message is empty. Exiting...\n";
+        std::cout << "Message is empty. Exiting..." << '\n';
 
         closesocket(client_socket);
         WSACleanup();
@@ -402,7 +390,7 @@ auto startClient() -> void {
 
     std::cout << "Sending message...\t\t";
 
-    size_t total_sent = 0;
+    std::size_t total_sent = 0;
 
     while (total_sent < message.size()) {
         int sent_bytes = send(
@@ -423,7 +411,7 @@ auto startClient() -> void {
         total_sent += sent_bytes;
     }
 
-    std::cout << "Completed...\n";
+    std::cout << "Completed..." << '\n';
 
     closesocket(client_socket);
     WSACleanup();
@@ -443,7 +431,7 @@ auto main() -> int {
             std::cin.clear();
             std::cin.ignore(1024, '\n');
 
-            std::cout << "Invalid input\n";
+            std::cout << "Invalid input" << '\n';
             continue;
         }
 
@@ -457,11 +445,11 @@ auto main() -> int {
             break;
 
         case 3:
-            std::cout << "Program terminated\n";
+            std::cout << "Program terminated" << '\n';
             return EXIT_SUCCESS;
 
         default:
-            std::cout << "Error answer\n";
+            std::cout << "Error answer" << '\n';
             break;
         }
     }
