@@ -253,12 +253,15 @@ auto main() -> int {
     udp.close();
     server.close();
 
-    if (udpBeaconThread.joinable())
+    if (udpBeaconThread.joinable()) {
         udpBeaconThread.join();
-    if (udpRecvThread.joinable())
+    }
+    if (udpRecvThread.joinable()) {
         udpRecvThread.join();
-    if (tcpAcceptThread.joinable())
+    }
+    if (tcpAcceptThread.joinable()) {
         tcpAcceptThread.join();
+    }
 
     netCleanup();
     std::println("Bye...");
