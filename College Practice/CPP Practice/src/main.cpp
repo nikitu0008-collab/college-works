@@ -9,6 +9,7 @@
 #include <iostream>
 #include <mutex>
 #include <optional>
+#include <print>
 #include <string>
 #include <thread>
 #include <vector>
@@ -23,23 +24,24 @@ namespace {
 
 std::atomic<bool> gRunning{true};
 
-void signalHandler(int) {
+auto signalHandler(int) -> void {
     gRunning.store(false);
 }
 
-void printPeers(const std::vector<Peer>& peers, std::mutex& peersMutex) {
+auto printPeers(const std::vector<Peer>& peers, std::mutex& peersMutex) -> void {
     std::lock_guard<std::mutex> lock(peersMutex);
     if (peers.empty()) {
-        std::cout << "No peers discovered yet.\n";
+        std::println("No peers discovered yet");
         return;
     }
-    std::cout << "Known peers:\n";
+    std::println("Known peers:");
     for (const auto& p : peers) {
+        // FIXME
         std::cout << " - " << p.nick << " | id=" << p.id << " | " << p.ip << ":" << p.port << "\n";
     }
 }
 
-void upsertPeer(std::vector<Peer>& peers, std::mutex& peersMutex, const Peer& peer) {
+auto upsertPeer(std::vector<Peer>& peers, std::mutex& peersMutex, const Peer& peer) -> void {
     std::lock_guard<std::mutex> lock(peersMutex);
     for (auto& p : peers) {
         if (p.id == peer.id) {
@@ -53,7 +55,7 @@ void upsertPeer(std::vector<Peer>& peers, std::mutex& peersMutex, const Peer& pe
     peers.push_back(peer);
 }
 
-void removePeerById(std::vector<Peer>& peers, std::mutex& peersMutex, const std::string& id) {
+auto removePeerById(std::vector<Peer>& peers, std::mutex& peersMutex, const std::string& id) -> void {
     std::lock_guard<std::mutex> lock(peersMutex);
     for (auto it = peers.begin(); it != peers.end(); ++it) {
         if (it->id == id) {
@@ -63,19 +65,17 @@ void removePeerById(std::vector<Peer>& peers, std::mutex& peersMutex, const std:
     }
 }
 
-std::optional<Peer> findPeerById(std::vector<Peer>& peers, std::mutex& peersMutex, const std::string& id) {
+auto findPeerById(std::vector<Peer>& peers, std::mutex& peersMutex, const std::string& id) -> std::optional<Peer> {
     std::lock_guard<std::mutex> lock(peersMutex);
     for (const auto& p : peers) {
-        if (p.id == id) return p;
+        if (p.id == id)
+            return p;
     }
     return std::nullopt;
 }
 
-void udpReceiveLoop(UdpSocket& udp,
-                    std::vector<Peer>& peers,
-                    std::mutex& peersMutex,
-                    const std::string& selfId,
-                    std::atomic<bool>& running) {
+auto udpReceiveLoop(UdpSocket& udp, std::vector<Peer>& peers, std::mutex& peersMutex, const std::string& selfId,
+                    std::atomic<bool>& running) -> void {
     while (running.load()) {
         std::string data;
         std::string senderIp;
@@ -108,16 +108,14 @@ void udpReceiveLoop(UdpSocket& udp,
     }
 }
 
-void udpBeaconLoop(UdpSocket& udp,
-                   const std::string& selfId,
-                   const std::string& selfNick,
-                   std::atomic<bool>& running) {
+auto udpBeaconLoop(UdpSocket& udp, const std::string& selfId, const std::string& selfNick, std::atomic<bool>& running)
+    -> void {
     const std::string hello = makeMessage("HELLO", selfId, selfNick, "");
     const std::string bye = makeMessage("BYE", selfId, selfNick, "");
 
     while (running.load()) {
         udp.sendTo("255.255.255.255", kChatPort, hello);
-        for (int i = 0; i < 20 && running.load(); ++i) {
+        for (size_t i = 0; i < 20 && running.load(); i++) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
     }
@@ -126,7 +124,7 @@ void udpBeaconLoop(UdpSocket& udp,
     udp.sendTo("255.255.255.255", kChatPort, bye);
 }
 
-std::string makeDefaultId() {
+auto makeDefaultId() -> std::string {
     // Simple unique-ish id for local runs: PID + timestamp suffix.
     const auto now = std::chrono::system_clock::now().time_since_epoch();
     const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now).count();
@@ -140,27 +138,32 @@ std::string makeDefaultId() {
 
 } // namespace
 
-int main() {
+auto main() -> int {
     std::signal(SIGINT, signalHandler);
 
     if (!netStartup()) {
-        std::cerr << "Failed to initialize networking (WSAStartup).\n";
+        std::println(stderr, "Failed to initialize networking (WSAStartup)");
         return 1;
     }
 
     std::string nick;
     std::string selfId;
 
-    std::cout << "Nickname: ";
+    std::print("Nickname: ");
     std::getline(std::cin, nick);
     nick = trim(nick);
-    if (nick.empty()) nick = "User";
+    if (nick.empty()) {
+        nick = "User";
+    }
 
-    std::cout << "Sender ID (enter to auto-generate): ";
+    std::print("Sender ID (enter to auto-generate): ");
     std::getline(std::cin, selfId);
     selfId = trim(selfId);
-    if (selfId.empty()) selfId = makeDefaultId();
+    if (selfId.empty()) {
+        selfId = makeDefaultId();
+    }
 
+    // FIXME
     std::cout << "Starting chat as " << nick << " (" << selfId << ") on port " << kChatPort << "\n";
     std::cout << "Commands: /list, /msg <SENDER_ID> <text>, /exit\n";
 
@@ -188,6 +191,7 @@ int main() {
     std::thread tcpAcceptThread([&]() { server.acceptLoop(gRunning, peers, peersMutex, selfId, nick); });
 
     std::string line;
+    // FIXME ?
     std::cout << "> " << std::flush;
     while (gRunning.load() && std::getline(std::cin, line)) {
         line = trim(line);
@@ -239,6 +243,7 @@ int main() {
             continue;
         }
 
+        // FIXME ?
         std::cout << "Unknown command. Use /list, /msg <SENDER_ID> <text>, /exit\n> " << std::flush;
     }
 
@@ -248,11 +253,14 @@ int main() {
     udp.close();
     server.close();
 
-    if (udpBeaconThread.joinable()) udpBeaconThread.join();
-    if (udpRecvThread.joinable()) udpRecvThread.join();
-    if (tcpAcceptThread.joinable()) tcpAcceptThread.join();
+    if (udpBeaconThread.joinable())
+        udpBeaconThread.join();
+    if (udpRecvThread.joinable())
+        udpRecvThread.join();
+    if (tcpAcceptThread.joinable())
+        tcpAcceptThread.join();
 
     netCleanup();
-    std::cout << "Bye.\n";
-    return 0;
+    std::println("Bye...");
+    return EXIT_SUCCESS;
 }
